@@ -1,0 +1,29 @@
+{% extends 'management/base.html' %}{% load shop_extras %}{% block manage_title %}Tổng quan{% endblock %}{% block manage_content %}
+<div class="manager-heading"><div><h1>Tổng quan hoạt động</h1><p>Theo dõi bán hàng đa kênh và hàng hóa cùng một cơ sở dữ liệu.</p></div>{% if 'pos' in allowed_pages %}<a href="{% url 'pos' %}" class="btn btn-primary"><i class="ph ph-barcode" aria-hidden="true"></i>Bán hàng tại quầy</a>{% endif %}</div>
+<div class="stats-grid{% if 'manage_reports' not in allowed_pages %} stats-grid--staff{% endif %}">
+{% if 'manage_reports' in allowed_pages %}<div class="stat-card" data-reveal><span>Doanh số đơn hoàn tất</span><strong data-count>{{ revenue|money }}</strong><small>Đơn có trạng thái Hoàn tất</small></div>
+<div class="stat-card" data-reveal><span>Giá trị đơn xác nhận đã thu</span><strong data-count>{{ collected|money }}</strong><small>Nhân viên xác nhận tiền thực thu</small></div>{% endif %}
+<div class="stat-card{% if new_count > 0 %} is-alert{% endif %}" data-reveal><span>Đơn cần xử lý</span><strong data-count>{{ new_count }}</strong><small>{{ todo_by_status.new|default:0 }} chờ xác nhận, {{ todo_by_status.confirmed|default:0 }} chờ đóng gói, {{ todo_by_status.packing|default:0 }} đang đóng gói. Mọi kênh: web, Facebook, Instagram, tại quầy.</small>{% if 'manage_orders' in allowed_pages %}<a class="stat-link" href="{% url 'manage_orders' %}?status=todo">Xem đơn cần xử lý</a>{% endif %}</div><div class="stat-card" data-reveal><span>Đang giao, chờ khách nhận</span><strong data-count>{{ todo_by_status.shipped|default:0 }}</strong><small>Khách nhận rồi thì bấm Hoàn tất trong đơn.</small>{% if 'manage_orders' in allowed_pages %}<a class="stat-link" href="{% url 'manage_orders' %}?status=shipped">Xem đơn đang giao</a>{% endif %}</div>
+<div class="stat-card" data-reveal><span>Tồn kho thấp</span><strong data-count>{{ low_count }}</strong><small>{{ total_books }} đầu sách, {{ customer_count }} hồ sơ khách</small></div>
+</div>
+<div class="manager-grid">
+{% if 'manage_reports' in allowed_pages %}<section class="paper-panel"><div class="panel-heading"><h2>Doanh số hoàn tất 7 ngày</h2>{% if 'manage_reports' in allowed_pages %}<a href="{% url 'manage_reports' %}">Xem báo cáo</a>{% endif %}</div>
+<div class="bar-chart" role="img" aria-label="Biểu đồ doanh số hoàn tất 7 ngày, cột cuối là hôm nay">{% for point in chart %}<div class="bar-col"><small class="bar-value" aria-hidden="true"></small><span class="bar-fill" data-value="{{ point.total }}" title="{{ point.total|money }}"></span><small>{{ point.day }}</small></div>{% endfor %}</div></section>{% endif %}
+<section class="paper-panel"><div class="panel-heading"><h2>Cảnh báo bổ sung</h2>{% if 'manage_inventory' in allowed_pages %}<a href="{% url 'manage_inventory' %}">Kho hàng</a>{% endif %}</div>
+{% for b in alerts %}<div class="simple-line"><div><b>{{ b.title_vi }}</b><small>Ngưỡng {{ b.min_stock }}</small></div><span class="pill unpaid">Còn {{ b.stock }}</span></div>{% empty %}<div class="empty-row">{% include 'shop/_bear.html' with size=48 %}<span>Chưa có sách dưới ngưỡng cảnh báo.</span></div>{% endfor %}
+{% if 'purchase_new' in allowed_pages %}<a class="btn btn-ghost btn-block panel-action" href="{% url 'purchase_new' %}">Tạo phiếu nhập hàng</a>{% endif %}</section>
+</div>
+{% if 'manage_payments' in allowed_pages %}<div class="paper-panel payments-panel{% if open_payments %} has-open{% endif %}" data-reveal><div class="panel-heading"><h2>Tiền vào gần đây</h2>{% if open_payments %}<a class="pill unpaid" href="{% url 'manage_payments' %}">{{ open_payments }} khoản cần xử lý</a>{% else %}<a href="{% url 'manage_payments' %}">Xem tất cả</a>{% endif %}</div>
+{% for t in recent_payments %}<div class="simple-line" data-txn-id="{{ t.pk }}"><span class="tabular">{{ t.received_at|date:'d/m H:i' }} {{ t.gateway }}</span><b class="tabular">{{ t.amount|money }}</b>{% if t.status == 'matched' %}<span class="pill paid">{% if t.order %}{{ t.order.order_code }}{% else %}{{ t.get_status_display }}{% endif %}</span>{% else %}<span class="pill unpaid">{{ t.get_status_display }}</span>{% endif %}</div>{% empty %}<p class="fine-print">Chưa có khoản chuyển khoản nào được SePay báo về.</p>{% endfor %}</div>{% endif %}
+{% if 'manage_orders' in allowed_pages %}<div class="paper-panel"><div class="panel-heading"><h2>Đơn hàng gần đây</h2><a href="{% url 'manage_orders' %}">Quản lý tất cả</a></div>{% include 'management/_table_orders.html' with orders=latest %}</div>{% endif %}
+<div class="quick-links">
+{% if 'manage_books' in allowed_pages %}<a href="{% url 'manage_books' %}"><i class="ph ph-books" aria-hidden="true"></i><span>Danh mục và sách</span></a>{% endif %}
+{% if 'manage_suppliers' in allowed_pages %}<a href="{% url 'manage_suppliers' %}"><i class="ph ph-truck" aria-hidden="true"></i><span>Nguồn cung</span></a>{% endif %}
+{% if 'social_order' in allowed_pages %}<a href="{% url 'social_order' %}"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><span>Nhập đơn mạng xã hội</span></a>{% endif %}
+{% if 'manage_customers' in allowed_pages %}<a href="{% url 'manage_customers' %}"><i class="ph ph-users" aria-hidden="true"></i><span>Khách hàng</span></a>{% endif %}
+</div>
+{% endblock %}{% block scripts %}{{ block.super }}<script>
+(()=>{const bars=[...document.querySelectorAll('.bar-fill')];const max=Math.max(1,...bars.map(x=>+x.dataset.value||0));
+const short=v=>v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'')+'tr':v>=1e3?Math.round(v/1e3)+'k':String(Math.round(v));
+bars.forEach((b,i)=>{const v=+b.dataset.value||0;b.style.setProperty('--h',(v/max).toFixed(4));b.parentElement.style.setProperty('--i',i);const label=b.parentElement.querySelector('.bar-value');if(label)label.textContent=short(v);});})();
+</script>{% endblock %}

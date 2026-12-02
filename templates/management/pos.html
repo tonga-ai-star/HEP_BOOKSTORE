@@ -1,0 +1,40 @@
+{% extends 'management/base.html' %}{% load shop_extras %}{% block manage_title %}POS · Quét sản phẩm{% endblock %}{% block manage_content %}
+<div class="manager-heading"><div><h1>Bán hàng trực tiếp · POS</h1><p>Quét mã vạch ISBN qua camera hoặc máy quét. Có thể thử nhận diện bìa bằng mô hình AI của riêng Hép Bookstore.</p></div><a href="{% url 'manage_orders' %}" class="btn btn-ghost"><i class="ph ph-receipt" aria-hidden="true"></i>Xem đơn POS</a></div>
+<div class="manager-grid pos-layout">
+<section class="paper-panel"><h2>Quét và tìm sách</h2>
+<p class="fine-print">Đưa bìa sách hoặc mã vạch vào camera, kiểm tra kết quả trước khi thêm. Cần localhost/HTTPS và quyền camera.</p>
+<div class="camera-box"><video id="scan-video" autoplay playsinline muted></video><span id="camera-status">Camera đang tắt</span></div>
+<div class="action-inline"><button type="button" class="btn btn-navy" id="start-scan"><i class="ph ph-camera" aria-hidden="true"></i>Bật camera ISBN</button><button type="button" class="btn btn-ghost" id="stop-scan">Tắt camera</button></div>
+{% if tm_model_url %}<div class="ai-box" data-tm-url="{{ tm_model_url }}"><h3>Nhận diện bìa sách bằng AI (tùy chọn)</h3><p class="fine-print">Model phải được huấn luyện bằng nhãn chính xác là ISBN/SKU trong kho Hép Bookstore. Không dùng model mặt hàng tiêu dùng cũ.</p><button type="button" class="btn btn-ghost" id="start-ai">Thử nhận diện bìa</button></div>{% endif %}
+<form method="get" class="form-stack panel-action" id="lookup-form"><label class="pos-isbn">ISBN/SKU nhận được<input id="isbn-input" name="isbn" value="{{ isbn }}" placeholder="Nhập hoặc quét ISBN" autofocus maxlength="30" inputmode="text" autocomplete="off"></label><button class="btn btn-ghost"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Tra cứu sách</button></form>
+{% if lookup %}<div class="scan-match"><span class="scan-label">Đã nhận diện</span><h3>{{ lookup.title_vi }}</h3>
+<p>{{ lookup.price|money }}, tồn {{ lookup.stock }}</p><button type="button" class="btn btn-primary" data-choose-book="{{ lookup.pk }}"><i class="ph ph-plus" aria-hidden="true"></i>Đưa vào giỏ POS</button></div>{% elif isbn %}<p class="notice warning"><i class="ph ph-warning-circle" aria-hidden="true"></i>Không tìm thấy ISBN/SKU. Kiểm tra lại mã hoặc tìm trong danh mục kho.</p>{% endif %}
+</section>
+<section class="paper-panel"><h2>Giỏ bán tại quầy</h2>
+<form method="post" class="form-stack" id="pos-form">{% csrf_token %}
+<label>Nhập hoặc chọn nhanh sách từ kho
+<select id="book-select">
+    <option value="">Chọn sách...</option>
+    {% for b in books %}
+    <option value="{{ b.pk }}"
+        data-stock="{{ b.stock }}"
+        data-isbn="{{ b.isbn }}"
+        data-barcode2="{{ b.barcode2 }}"
+        data-price="{{ b.price }}">
+        {{ b.title_vi }} · {{ b.isbn }} (còn {{ b.stock }})
+    </option>
+    {% endfor %}
+</select>
+</select></label>
+<button type="button" class="btn btn-ghost btn-sm" id="pos-add"><i class="ph ph-plus" aria-hidden="true"></i>Thêm sách vào giỏ</button>
+<div id="pos-cart" class="pos-cart"></div>
+<div class="total-row big pos-total"><span>Tạm tính</span><strong id="pos-total">0 ₫</strong></div>
+<div class="two-fields"><label>Khách tại quầy<input name="full_name" value="Khách tại quầy" required></label><label>Số điện thoại<input name="phone" value="0000000000" required></label></div>
+<label>Hình thức thanh toán<select name="payment_method" id="pos-payment"><option value="cash">Tiền mặt</option>{% if bank_configured %}<option value="bank">QR chuyển khoản</option>{% else %}<option value="bank" disabled>QR chuyển khoản (chưa có tài khoản nhận tiền)</option>{% endif %}</select></label>{% if not bank_configured %}<p class="fine-print">{% if 'shop_settings' in allowed_pages %}Muốn thu bằng QR: vào <a class="text-link" href="{% url 'shop_settings' %}">Tài khoản nhận tiền</a> chọn ngân hàng và nhập số tài khoản.{% else %}Muốn thu bằng QR: nhờ chủ cửa hàng nhập tài khoản nhận tiền.{% endif %}</p>{% endif %}
+<label class="check-row"><input type="checkbox" name="received_cash" id="cash-confirm"> Đã thực sự nhận đủ tiền mặt từ khách</label>
+<p class="fine-print">Nếu chọn QR, hệ thống tạo đơn và hiển thị QR trên trang chi tiết. Nhân viên chỉ xác nhận Đã thu sau khi đối soát ngân hàng.</p>
+<p id="pos-msg" role="alert" class="inline-msg" hidden></p>
+<button class="btn btn-primary btn-block" data-pos-submit>Tạo hóa đơn POS</button>
+</form></section>
+</div>
+{% endblock %}{% block scripts %}{{ block.super }}<script src="/static/js/pos.js"></script>{% if tm_model_url %}<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>{% endif %}{% endblock %}

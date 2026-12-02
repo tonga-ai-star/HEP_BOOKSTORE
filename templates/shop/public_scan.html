@@ -1,0 +1,43 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Quét mã vạch sách{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/public_scan.css' %}">{% endblock %}
+{% block content %}
+<section class="scan-hero"><div class="wrap scan-hero-inner"><div class="scan-hero-copy" data-stagger>
+  <div class="scan-kicker">HÉP BOOKSTORE · <span lang="ja">本のバーコード</span></div>
+  <h1>Quét mã vạch, <span class="scribble">biết ngay giá sách</span>.</h1>
+  <p>Trang tra cứu công khai, không cần đăng nhập quản trị. Hướng camera vào mã vạch ISBN in trên bìa sách để mở trang thông tin và giá bán.</p>
+</div>{% include 'shop/_bear.html' with size=120 %}</div></section>
+<section class="wrap scan-content" id="public-scanner">
+ <div class="scan-panel" data-reveal>
+  <div class="scan-panel-heading"><span class="scan-count" aria-hidden="true">01</span><div><h2>Quét bằng camera</h2><p>Hỗ trợ ISBN EAN-13 và một số mã vạch phổ biến.</p></div></div>
+  <div class="scan-camera" id="scan-camera">
+    <video id="barcode-video" autoplay muted playsinline aria-label="Khung hình camera quét mã vạch"></video>
+    <div class="scan-frame" aria-hidden="true"><span></span></div>
+    <div class="scan-camera-placeholder" id="scan-placeholder"><i class="ph ph-barcode" aria-hidden="true"></i><span>Chưa bật camera</span></div>
+  </div>
+  <p class="scan-status" id="scan-status" role="status" aria-live="polite">Nhấn “Bật camera” để bắt đầu quét.</p>
+  <div class="scan-actions">
+    <button id="start-barcode-scan" class="btn btn-primary" type="button"><i class="ph ph-camera" aria-hidden="true"></i>Bật camera quét mã</button>
+    <button id="stop-barcode-scan" class="btn btn-ghost" type="button" disabled>Dừng camera</button>
+  </div>
+  <p class="scan-note">Camera hoạt động trên <strong>localhost</strong> hoặc website có <strong>HTTPS</strong>. Nếu trình duyệt không hỗ trợ hoặc bị từ chối quyền camera, hãy nhập mã bên cạnh.</p>
+ </div>
+ <div class="scan-panel scan-manual" data-reveal>
+   <div class="scan-panel-heading"><span class="scan-count" aria-hidden="true">02</span><div><h2>Nhập ISBN / SKU</h2><p>Có thể dùng máy quét USB, thao tác như bàn phím.</p></div></div>
+   <form id="scan-manual-form" method="get" action="{% url 'public_scan_lookup' %}">
+     <label for="isbn-value">Mã ISBN / mã sách</label>
+     <input id="isbn-value" name="isbn" type="text" inputmode="text" autocomplete="off" maxlength="30" placeholder="Ví dụ: 9786041234567" value="{{ scan_value|default:'' }}" required>
+     {% if scan_error %}<p class="scan-error" role="alert">{{ scan_error }}</p>{% endif %}
+     <button class="btn btn-navy" type="submit">Tra cứu giá sách</button>
+   </form>
+   <div class="scan-demo"><span>Thử với dữ liệu demo</span><p>Mã <code>HEP-DEMO-001</code> là mã sách giả lập trong source. Có thể <a href="{% url 'public_scan_result' 'HEP-DEMO-001' %}">xem thử kết quả</a> nếu đã chạy lệnh <code>seed_demo</code>, nhưng mã này không phải mã vạch ISBN ngoài đời.</p></div>
+ </div>
+</section>
+<section class="wrap scan-after"><h2 data-reveal>Quét xong sẽ thấy gì?</h2><ol class="scan-steps">
+<li data-reveal><span class="scan-step-num" aria-hidden="true">01</span><span>Bìa và tên sách</span></li>
+<li data-reveal><span class="scan-step-num" aria-hidden="true">02</span><span>Giá bán theo dữ liệu hiện tại</span></li>
+<li data-reveal><span class="scan-step-num" aria-hidden="true">03</span><span>Tình trạng còn hàng</span></li>
+<li data-reveal><span class="scan-step-num" aria-hidden="true">04</span><span>Đường dẫn mua trên website</span></li>
+</ol><p>Để quét sách thật, mã ISBN lưu trong quản trị Hép Bookstore phải trùng mã in trên sách.</p></section>
+{% endblock %}
+{% block scripts %}<script defer src="{% static 'js/public_scan.js' %}"></script>{% endblock %}

@@ -1,0 +1,189 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Sơ đồ Hép Bookstore</title><style>@page{size:A3 landscape;margin:12mm}
+body{font-family:Arial,"DejaVu Sans",sans-serif;color:#1f2547;margin:24px;background:#fff}
+h1{color:#2c3a7e;margin:0 0 4px}h2{color:#2c3a7e;margin:0 0 4px}p.note{color:#4f5679;margin:0 0 12px;max-width:1500px}
+section{page-break-after:always;margin-bottom:48px}section:last-child{page-break-after:auto}
+.fig{display:inline-block;padding:8px}.fig img{max-width:100%;max-height:235mm}
+.legend{font-size:12px;color:#4f5679;margin-top:6px}
+.bfd{display:inline-block;padding:12px;font-size:14px}
+.bfd-root{margin:0 auto;width:fit-content;padding:12px 28px;background:#2c3a7e;color:#fff;font-weight:700;border-radius:8px;position:relative}
+.bfd-root::after{content:'';position:absolute;left:50%;top:100%;height:18px;border-left:2px solid #2c3a7e}
+.bfd-row{display:flex;gap:14px;margin-top:36px;position:relative;padding-top:18px}
+.bfd-row::before{content:'';position:absolute;top:0;left:calc(100%/16);right:calc(100%/16);border-top:2px solid #2c3a7e}
+.bfd-col{width:190px;position:relative}
+.bfd-col::before{content:'';position:absolute;left:50%;top:-18px;height:18px;border-left:2px solid #2c3a7e}
+.bfd-fn{background:#fdf1e4;border:2px solid #d9772b;border-radius:8px;padding:8px;font-weight:700;text-align:center;min-height:38px;display:flex;align-items:center;justify-content:center}
+.bfd-col ul{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid #2c3a7e;margin-left:12px}
+.bfd-col li{position:relative;margin-top:10px;background:#f4ece0;border:1.5px solid #2c3a7e;border-radius:6px;padding:6px 8px;font-size:13px}
+.bfd-col li::before{content:'';position:absolute;left:-18px;top:50%;width:16px;border-top:2px solid #2c3a7e}
+.bfd-col li:last-child::after{content:'';position:absolute;left:-20px;top:calc(50% + 2px);bottom:-200px;width:4px;background:#fff}
+.bfd-col ul{overflow:hidden;padding-bottom:2px}</style></head><body><h1>Sơ đồ phân tích hệ thống Hép Bookstore</h1><p class="note">BFD, DFD và kiến trúc hệ thống, dựng theo mã nguồn hiện tại (shop/). Đi kèm ERD trong ERD_Hep_Bookstore.</p><section><h2>Sơ đồ phân rã chức năng (BFD)</h2><p class="note">8 nhóm chức năng chính, mỗi nhóm tách thành các chức năng con. Nhóm 1 dành cho khách; nhóm 2 đến 8 nằm ở trang quản trị và chỉ mở theo vai trò: bán hàng (2, 3, 6), kho (4, 5), quản lý (tất cả). Danh mục sách chỉ sửa được ở trang /admin/ của Django (7.4). Riêng 2.6 hoàn tiền, 3.4 xác nhận tiền thủ công, nhóm 7 và 8.2 đến 8.5 chỉ quản lý; 8.1 tổng quan ai cũng xem.</p><div class="bfd" id="bfd"><div class="bfd-root">HỆ THỐNG QUẢN LÝ BÁN SÁCH HÉP BOOKSTORE</div><div class="bfd-row"><div class="bfd-col"><div class="bfd-fn">1. Bán hàng trực tuyến</div><ul><li><b>1.1</b> Xem, tìm, lọc sách</li><li><b>1.2</b> Quản lý giỏ hàng</li><li><b>1.3</b> Đặt hàng, đặt trước sách hết</li><li><b>1.4</b> Thanh toán QR hoặc COD</li><li><b>1.5</b> Tra cứu đơn hàng</li><li><b>1.6</b> Đăng ký, tài khoản khách</li><li><b>1.7</b> Quét mã xem giá</li><li><b>1.8</b> Gửi liên hệ</li></ul></div><div class="bfd-col"><div class="bfd-fn">2. Quản lý đơn hàng</div><ul><li><b>2.1</b> Xem, lọc đơn</li><li><b>2.2</b> Cập nhật trạng thái đơn</li><li><b>2.3</b> Nhập đơn Facebook/Instagram</li><li><b>2.4</b> Bán tại quầy (POS, quét mã vạch)</li><li><b>2.5</b> Tự hủy đơn giữ chỗ quá hạn</li><li><b>2.6</b> Hủy đơn, hoàn tiền</li></ul></div><div class="bfd-col"><div class="bfd-fn">3. Quản lý thanh toán</div><ul><li><b>3.1</b> Nhận webhook SePay</li><li><b>3.2</b> Tự khớp theo mã đơn và số tiền</li><li><b>3.3</b> Xử lý giao dịch chưa khớp</li><li><b>3.4</b> Xác nhận thủ công (quản lý)</li></ul></div><div class="bfd-col"><div class="bfd-fn">4. Quản lý sách và kho</div><ul><li><b>4.1</b> Thêm, sửa sách</li><li><b>4.2</b> Điều chỉnh tồn kho</li><li><b>4.3</b> Cảnh báo tồn thấp</li><li><b>4.4</b> Chia sách về cho đơn đặt trước</li><li><b>4.5</b> Lịch sử biến động kho</li></ul></div><div class="bfd-col"><div class="bfd-fn">5. Quản lý nhập hàng</div><ul><li><b>5.1</b> Quản lý nhà cung cấp</li><li><b>5.2</b> Lập phiếu nhập</li><li><b>5.3</b> Nhận hàng, cộng kho</li></ul></div><div class="bfd-col"><div class="bfd-fn">6. Quản lý khách hàng</div><ul><li><b>6.1</b> Thêm, sửa khách hàng</li><li><b>6.2</b> Xem lịch sử mua</li></ul></div><div class="bfd-col"><div class="bfd-fn">7. Quản trị hệ thống</div><ul><li><b>7.1</b> Đăng nhập, đăng xuất</li><li><b>7.2</b> Quản lý nhân viên</li><li><b>7.3</b> Phân quyền: quản lý, bán hàng, kho</li><li><b>7.4</b> Danh mục sách, dữ liệu gốc (trang /admin/)</li></ul></div><div class="bfd-col"><div class="bfd-fn">8. Báo cáo thống kê</div><ul><li><b>8.1</b> Tổng quan (dashboard)</li><li><b>8.2</b> Doanh thu theo kênh</li><li><b>8.3</b> Đơn theo trạng thái</li><li><b>8.4</b> Sách bán chạy</li><li><b>8.5</b> Xuất đơn ra CSV</li></ul></div></div></div></section><section><h2>DFD mức ngữ cảnh (mức 0)</h2><p class="note">Toàn bộ hệ thống là một tiến trình. 5 tác nhân ngoài trao đổi dữ liệu với hệ thống. Khách chuyển khoản trực tiếp cho ngân hàng (nét đứt), hệ thống chỉ biết tiền vào qua webhook của SePay.</p><div class="fig"><pre class="mermaid" id="DFD_muc_ngu_canh">flowchart LR
+  KH[&quot;Khách hàng&quot;]:::ent
+  BH[&quot;Nhân viên bán hàng&quot;]:::ent
+  NK[&quot;Nhân viên kho&quot;]:::ent
+  QL[&quot;Quản lý&quot;]:::ent
+  SP[&quot;SePay / Ngân hàng MB&quot;]:::ent
+  P0((&quot;0&lt;br/&gt;Hệ thống&lt;br/&gt;Hép Bookstore&quot;)):::proc
+  KH -- &quot;Tìm sách, giỏ hàng, thông tin đặt hàng,&lt;br/&gt;mã tra cứu, lời nhắn liên hệ&quot; --&gt; P0
+  P0 -- &quot;Danh mục, giá, tồn kho, mã QR chuyển khoản,&lt;br/&gt;trạng thái đơn, ngày dự kiến có hàng&quot; --&gt; KH
+  KH -. &quot;Chuyển khoản theo mã QR&quot; .-&gt; SP
+  SP -- &quot;Webhook giao dịch tiền vào&lt;br/&gt;(số tiền, nội dung, mã tham chiếu)&quot; --&gt; P0
+  BH -- &quot;Đơn FB/Instagram, đơn POS, mã vạch,&lt;br/&gt;cập nhật trạng thái, khách hàng&quot; --&gt; P0
+  P0 -- &quot;Danh sách đơn, giao dịch chưa khớp,&lt;br/&gt;thông tin thanh toán&quot; --&gt; BH
+  NK -- &quot;Sách, điều chỉnh kho,&lt;br/&gt;nhà cung cấp, phiếu nhập&quot; --&gt; P0
+  P0 -- &quot;Tồn kho, cảnh báo tồn thấp,&lt;br/&gt;lịch sử kho&quot; --&gt; NK
+  QL -- &quot;Tài khoản nhân viên, vai trò, danh mục sách,&lt;br/&gt;xác nhận tiền thủ công, hoàn tiền&quot; --&gt; P0
+  P0 -- &quot;Báo cáo doanh thu, sách bán chạy,&lt;br/&gt;file CSV đơn hàng, lời nhắn liên hệ&quot; --&gt; QL
+  classDef ent fill:#2c3a7e,stroke:#1f2547,color:#ffffff,font-weight:bold
+  classDef proc fill:#fdf1e4,stroke:#d9772b,stroke-width:2px,color:#1f2547
+  classDef store fill:#f4ece0,stroke:#2c3a7e,stroke-dasharray:0,color:#1f2547</pre></div><p class="legend">Ký hiệu: khối xanh đậm là tác nhân ngoài; hình tròn cam là tiến trình; hình trụ là kho dữ liệu; mũi tên là luồng dữ liệu, nét đứt là luồng ngoài hệ thống.</p></section><section><h2>DFD mức đỉnh (mức 1)</h2><p class="note">8 tiến trình ứng với 8 chức năng BFD, 8 kho dữ liệu ứng với các bảng trong ERD: D1 Book, Category; D2 Order, OrderItem; D3 Customer; D4 PaymentTransaction; D5 StockMovement; D6 Supplier, PurchaseOrder, PurchaseItem; D7 User, StaffProfile; D8 ContactMessage.</p><div class="fig"><pre class="mermaid" id="DFD_muc_1">flowchart TB
+  KH[&quot;Khách hàng&quot;]:::ent
+  NV[&quot;Nhân viên&lt;br/&gt;(bán hàng, kho)&quot;]:::ent
+  QL[&quot;Quản lý&quot;]:::ent
+  SP[&quot;SePay&quot;]:::ent
+  P1((&quot;1.0&lt;br/&gt;Bán hàng&lt;br/&gt;trực tuyến&quot;)):::proc
+  P2((&quot;2.0&lt;br/&gt;Quản lý&lt;br/&gt;đơn hàng&quot;)):::proc
+  P3((&quot;3.0&lt;br/&gt;Quản lý&lt;br/&gt;thanh toán&quot;)):::proc
+  P4((&quot;4.0&lt;br/&gt;Quản lý&lt;br/&gt;sách và kho&quot;)):::proc
+  P5((&quot;5.0&lt;br/&gt;Quản lý&lt;br/&gt;nhập hàng&quot;)):::proc
+  P6((&quot;6.0&lt;br/&gt;Quản lý&lt;br/&gt;khách hàng&quot;)):::proc
+  P7((&quot;7.0&lt;br/&gt;Quản trị&lt;br/&gt;hệ thống&quot;)):::proc
+  P8((&quot;8.0&lt;br/&gt;Báo cáo&lt;br/&gt;thống kê&quot;)):::proc
+  D1[(&quot;D1 Sách, danh mục&quot;)]:::store
+  D2[(&quot;D2 Đơn hàng, chi tiết đơn&quot;)]:::store
+  D3[(&quot;D3 Khách hàng&quot;)]:::store
+  D4[(&quot;D4 Giao dịch thanh toán&quot;)]:::store
+  D5[(&quot;D5 Biến động kho&quot;)]:::store
+  D6[(&quot;D6 Nhà cung cấp, phiếu nhập&quot;)]:::store
+  D7[(&quot;D7 Tài khoản, nhân viên&quot;)]:::store
+  D8[(&quot;D8 Lời nhắn liên hệ&quot;)]:::store
+  KH -- &quot;Yêu cầu tìm sách, đơn đặt&quot; --&gt; P1
+  P1 -- &quot;Sách, mã QR, trạng thái đơn&quot; --&gt; KH
+  D1 &lt;-- &quot;Đọc giá, tồn, ngày về;&lt;br/&gt;trừ tồn khi đặt&quot; --&gt; P1
+  P1 &lt;-- &quot;Đơn mới; đọc trạng thái&lt;br/&gt;khi tra cứu&quot; --&gt; D2
+  P1 -- &quot;Ghi xuất bán&quot; --&gt; D5
+  P1 -- &quot;Hồ sơ khách từ đơn&quot; --&gt; D3
+  P1 -- &quot;Tài khoản khách đăng ký&quot; --&gt; D7
+  P1 -- &quot;Lời nhắn&quot; --&gt; D8
+  NV -- &quot;Đơn FB/IG, POS, trạng thái&quot; --&gt; P2
+  D2 &lt;-- &quot;Đọc, cập nhật đơn&quot; --&gt; P2
+  P2 -- &quot;Trừ, hoàn tồn&quot; --&gt; D1
+  P2 -- &quot;Ghi xuất, nhập lại&quot; --&gt; D5
+  D3 &lt;-- &quot;Tìm, tạo hồ sơ khách&lt;br/&gt;theo SĐT&quot; --&gt; P2
+  SP -- &quot;Webhook tiền vào&quot; --&gt; P3
+  P3 -- &quot;Lưu giao dịch&quot; --&gt; D4
+  P3 &lt;-- &quot;Tìm đơn theo mã;&lt;br/&gt;đánh dấu đã thanh toán&quot; --&gt; D2
+  QL -- &quot;Xác nhận thủ công, hoàn tiền&quot; --&gt; P3
+  P3 -- &quot;Giao dịch chưa khớp&quot; --&gt; NV
+  NV -- &quot;Sách, điều chỉnh kho&quot; --&gt; P4
+  P4 -- &quot;Cập nhật sách, tồn&quot; --&gt; D1
+  P4 -- &quot;Ghi biến động&quot; --&gt; D5
+  P4 -- &quot;Chia sách cho đơn đặt trước&quot; --&gt; D2
+  NV -- &quot;Phiếu nhập&quot; --&gt; P5
+  P5 &lt;--&gt; D6
+  P5 -- &quot;Cộng tồn khi nhận hàng&quot; --&gt; P4
+  NV -- &quot;Thông tin khách&quot; --&gt; P6
+  P6 &lt;--&gt; D3
+  QL -- &quot;Nhân viên, vai trò, danh mục&quot; --&gt; P7
+  P7 -- &quot;Danh mục sách&quot; --&gt; D1
+  P7 &lt;--&gt; D7
+  D8 -- &quot;Lời nhắn khách&quot; --&gt; P7
+  P7 -- &quot;Lời nhắn (trang /admin/)&quot; --&gt; QL
+  D2 -- &quot;Đơn, doanh thu&quot; --&gt; P8
+  P8 -- &quot;Báo cáo, CSV&quot; --&gt; QL
+  classDef ent fill:#2c3a7e,stroke:#1f2547,color:#ffffff,font-weight:bold
+  classDef proc fill:#fdf1e4,stroke:#d9772b,stroke-width:2px,color:#1f2547
+  classDef store fill:#f4ece0,stroke:#2c3a7e,stroke-dasharray:0,color:#1f2547</pre></div><p class="legend">Ký hiệu: khối xanh đậm là tác nhân ngoài; hình tròn cam là tiến trình; hình trụ là kho dữ liệu; mũi tên là luồng dữ liệu, nét đứt là luồng ngoài hệ thống.</p></section><section><h2>DFD mức dưới đỉnh (mức 2): đặt hàng và thanh toán QR</h2><p class="note">Phân rã luồng quan trọng nhất: khách đặt hàng, trả tiền bằng QR, đơn tự chuyển sang đã thanh toán. Đơn web còn ở trạng thái mới, chưa trả tiền quá 3 ngày (đơn đặt trước: 3 ngày sau ngày dự kiến có hàng) thì tự hủy và trả sách về kho; đơn đã có giao dịch chuyển khoản liên quan thì để nhân viên xử lý, không tự hủy.</p><div class="fig"><pre class="mermaid" id="DFD_muc_2_dat_hang_thanh_toan">flowchart LR
+  KH[&quot;Khách hàng&quot;]:::ent
+  SP[&quot;SePay&quot;]:::ent
+  NV[&quot;Nhân viên bán hàng&quot;]:::ent
+  P11((&quot;1.1&lt;br/&gt;Kiểm tra giỏ&lt;br/&gt;và tồn kho&quot;)):::proc
+  P12((&quot;1.2&lt;br/&gt;Tạo đơn,&lt;br/&gt;tách phần đặt trước&quot;)):::proc
+  P13((&quot;1.3&lt;br/&gt;Hiện mã QR&lt;br/&gt;VietQR&quot;)):::proc
+  P31((&quot;3.1&lt;br/&gt;Nhận và&lt;br/&gt;khớp giao dịch&quot;)):::proc
+  P14((&quot;1.4&lt;br/&gt;Báo kết quả&lt;br/&gt;cho khách&quot;)):::proc
+  P21((&quot;2.1&lt;br/&gt;Tự hủy đơn&lt;br/&gt;quá hạn giữ chỗ&quot;)):::proc
+  D1[(&quot;D1 Sách&quot;)]:::store
+  D2[(&quot;D2 Đơn hàng&quot;)]:::store
+  D4[(&quot;D4 Giao dịch thanh toán&quot;)]:::store
+  D5[(&quot;D5 Biến động kho&quot;)]:::store
+  D3[(&quot;D3 Khách hàng&quot;)]:::store
+  P12 -- &quot;Hồ sơ khách&quot; --&gt; D3
+  KH -- &quot;Giỏ hàng, họ tên, SĐT, địa chỉ&quot; --&gt; P11
+  D1 -- &quot;Tồn kho, cho phép đặt trước,&lt;br/&gt;số ngày về hàng&quot; --&gt; P11
+  P11 -- &quot;Sách thiếu: hỏi khách đồng ý&lt;br/&gt;chờ khoảng N ngày&quot; --&gt; KH
+  P11 -- &quot;Dòng hợp lệ&quot; --&gt; P12
+  P12 -- &quot;Trừ phần có sẵn&quot; --&gt; D1
+  P12 -- &quot;Ghi xuất kho&quot; --&gt; D5
+  P12 -- &quot;Đơn, mã đơn, ngày dự kiến&quot; --&gt; D2
+  P12 -- &quot;Mã đơn, tổng tiền&quot; --&gt; P13
+  P13 -- &quot;QR chứa số tiền và mã đơn&quot; --&gt; KH
+  KH -. &quot;Chuyển khoản&quot; .-&gt; SP
+  SP -- &quot;Webhook (Authorization: Apikey)&quot; --&gt; P31
+  P31 -- &quot;Lưu giao dịch&quot; --&gt; D4
+  D2 -- &quot;Đơn chờ theo mã, số tiền&quot; --&gt; P31
+  P31 -- &quot;Đúng mã đơn và đủ số tiền:&lt;br/&gt;đã thanh toán, xác nhận đơn&quot; --&gt; D2
+  P31 -- &quot;Sai số tiền, không thấy mã,&lt;br/&gt;trùng đơn: chờ nhân viên xử lý&quot; --&gt; NV
+  D2 -- &quot;Trạng thái đơn (trang QR hỏi lại mỗi 4 giây)&quot; --&gt; P14
+  P14 -- &quot;Thanh toán thành công&lt;br/&gt;hoặc đơn đã hủy&quot; --&gt; KH
+  D2 -- &quot;Đơn web chưa xác nhận, chưa trả tiền&lt;br/&gt;quá 3 ngày, không có giao dịch kèm&quot; --&gt; P21
+  P21 -- &quot;Hủy đơn&quot; --&gt; D2
+  P21 -- &quot;Trả sách về kho&quot; --&gt; D1
+  classDef ent fill:#2c3a7e,stroke:#1f2547,color:#ffffff,font-weight:bold
+  classDef proc fill:#fdf1e4,stroke:#d9772b,stroke-width:2px,color:#1f2547
+  classDef store fill:#f4ece0,stroke:#2c3a7e,stroke-dasharray:0,color:#1f2547</pre></div><p class="legend">Ký hiệu: khối xanh đậm là tác nhân ngoài; hình tròn cam là tiến trình; hình trụ là kho dữ liệu; mũi tên là luồng dữ liệu, nét đứt là luồng ngoài hệ thống.</p></section><section><h2>Kiến trúc hệ thống (System Architecture)</h2><p class="note">Ứng dụng Django một khối chạy trên máy cửa hàng, không thuê hosting. Hai tên miền trên cùng một server được tách bằng middleware. Chỉ đường dẫn webhook được mở ra Internet qua ngrok để SePay gọi vào. Luồng nghiệp vụ dồn vào services.py; views chỉ nhận yêu cầu và hiển thị.</p><div class="fig"><pre class="mermaid" id="Kien_truc_he_thong">flowchart TB
+  subgraph U[&quot;Người dùng&quot;]
+    B1[&quot;Trình duyệt khách&lt;br/&gt;(máy tính, điện thoại, camera quét mã)&quot;]
+    B2[&quot;Trình duyệt nhân viên&lt;br/&gt;+ camera / máy quét mã vạch&quot;]
+  end
+  subgraph EXT[&quot;Dịch vụ ngoài&quot;]
+    BANK[&quot;Ngân hàng MB&quot;]
+    SEPAY[&quot;SePay&lt;br/&gt;(gói miễn phí)&quot;]
+    VQR[&quot;img.vietqr.io&lt;br/&gt;(ảnh mã QR)&quot;]
+    CDN[&quot;Google Fonts, Phosphor icons,&lt;br/&gt;ZXing (CDN)&quot;]
+  end
+  NG[&quot;ngrok tunnel&lt;br/&gt;chỉ mở /api/sepay/webhook/&quot;]
+  subgraph SRV[&quot;Máy chạy Django 5.2 (không thuê hosting)&quot;]
+    direction TB
+    H1[&quot;shop.localhost:8000&lt;br/&gt;Trang khách&quot;]
+    H2[&quot;quantri.localhost:8000&lt;br/&gt;Trang quản trị&quot;]
+    subgraph MW[&quot;Middleware&quot;]
+      M0[&quot;Security, Session&quot;]
+      M1[&quot;HostSplitMiddleware&lt;br/&gt;tách 2 link, chặn tunnel&quot;]
+      M2[&quot;CSRF, Auth&quot;]
+      M3[&quot;RoleAccessMiddleware&lt;br/&gt;quản lý / bán hàng / kho&quot;]
+    end
+    subgraph V[&quot;Views (shop/)&quot;]
+      V1[&quot;views.py&lt;br/&gt;cửa hàng + quản trị&quot;]
+      V2[&quot;payment_views.py&lt;br/&gt;webhook, trạng thái thanh toán&quot;]
+      V3[&quot;scan_views.py&lt;br/&gt;quét mã xem giá&quot;]
+      V4[&quot;staff_views.py&lt;br/&gt;nhân viên&quot;]
+    end
+    PAY[&quot;payments.py&lt;br/&gt;kiểm khoá, khớp mã đơn và số tiền&quot;]
+    ADM[&quot;Django admin /admin/&lt;br/&gt;dữ liệu gốc, lời nhắn liên hệ&quot;]
+    SVC[&quot;services.py&lt;br/&gt;tạo đơn, đặt trước, kho,&lt;br/&gt;đánh dấu đã trả, hoàn tiền&quot;]
+    ORM[&quot;Django ORM&lt;br/&gt;models.py (13 bảng)&quot;]
+    TPL[&quot;Templates + static&lt;br/&gt;CSS wa, JS, three.js r170&quot;]
+    CMD[&quot;Lệnh nền: huy_don_qua_han,&lt;br/&gt;seed_demo, sepay_thu&quot;]
+    DB[(&quot;SQLite&lt;br/&gt;db.sqlite3&quot;)]
+    ENV[/&quot;.env&lt;br/&gt;tài khoản NH, khoá SePay&quot;/]
+  end
+  B1 --&gt; H1
+  B2 --&gt; H2
+  H1 --&gt; M0
+  H2 --&gt; M0
+  M0 --&gt; M1 --&gt; M2 --&gt; M3 --&gt; V
+  V --&gt; SVC --&gt; ORM --&gt; DB
+  V2 --&gt; PAY --&gt; SVC
+  ADM --&gt; ORM
+  V --&gt; TPL
+  CMD --&gt; SVC
+  ENV -.-&gt; V2
+  B1 -. &quot;tải ảnh QR&quot; .-&gt; VQR
+  B1 -. &quot;chuyển khoản&quot; .-&gt; BANK
+  BANK --&gt; SEPAY
+  SEPAY -- &quot;POST webhook&quot; --&gt; NG --&gt; M0
+  B1 -. &quot;font, icon&quot; .-&gt; CDN
+  B2 -. &quot;font, icon&quot; .-&gt; CDN
+  classDef default fill:#f4ece0,stroke:#2c3a7e,color:#1f2547
+  classDef hot fill:#fdf1e4,stroke:#d9772b,stroke-width:2px,color:#1f2547
+  class SVC,M1,M3,V2,PAY hot</pre></div></section><script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:"base",flowchart:{useMaxWidth:false,htmlLabels:true,curve:"basis"},themeVariables:{fontFamily:"Arial",fontSize:"15px",lineColor:"#2c3a7e",primaryTextColor:"#1f2547",edgeLabelBackground:"#ffffff"}});</script></body></html>

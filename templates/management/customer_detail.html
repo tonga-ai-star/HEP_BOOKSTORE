@@ -1,0 +1,4 @@
+{% extends 'management/base.html' %}{% block manage_title %}Khách hàng{% endblock %}{% block manage_content %}
+<div class="manager-heading"><div><h1>{{ person.full_name }}</h1><div class="pill-row">{% if person.phone %}<span class="pill"><i class="ph ph-phone" aria-hidden="true"></i>{{ person.phone }}</span>{% endif %}{% if person.email %}<span class="pill"><i class="ph ph-envelope-simple" aria-hidden="true"></i>{{ person.email }}</span>{% endif %}</div></div><a href="{% url 'customer_edit' person.pk %}" class="btn btn-ghost"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Chỉnh sửa</a></div>
+<div class="paper-panel"><h2>Lịch sử mua hàng gắn hồ sơ</h2>{% include 'management/_table_orders.html' %}</div>
+{% endblock %}

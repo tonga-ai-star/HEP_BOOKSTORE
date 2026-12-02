@@ -1,0 +1,11 @@
+{% extends 'management/base.html' %}{% load shop_extras %}{% block manage_title %}Nguồn cung{% endblock %}{% block manage_content %}
+<div class="manager-heading"><div><h1>{{ supplier.name }}</h1><div class="pill-row">
+{% if supplier.contact_name %}<span class="pill"><i class="ph ph-user" aria-hidden="true"></i>{{ supplier.contact_name }}</span>{% endif %}
+{% if supplier.phone %}<span class="pill"><i class="ph ph-phone" aria-hidden="true"></i>{{ supplier.phone }}</span>{% endif %}
+{% if supplier.email %}<span class="pill"><i class="ph ph-envelope-simple" aria-hidden="true"></i>{{ supplier.email }}</span>{% endif %}
+</div></div><a href="{% url 'supplier_edit' supplier.pk %}" class="btn btn-ghost"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Sửa thông tin</a></div>
+<div class="manager-grid">
+<div class="paper-panel"><h2>Danh mục từ nguồn cung</h2>{% for b in books %}<div class="simple-line"><a href="{% url 'manage_book_edit' b.pk %}">{{ b.title_vi }}</a><b>{{ b.stock }} cuốn</b></div>{% empty %}<div class="empty-row">{% include 'shop/_bear.html' with size=48 %}<span>Chưa có sách gán nhà cung cấp này.</span></div>{% endfor %}</div>
+<div class="paper-panel"><h2>Phiếu nhập liên quan</h2>{% for po in purchases %}<div class="simple-line"><a href="{% url 'purchase_detail' po.pk %}">PN-{{ po.pk }}</a><span>{{ po.get_status_display }}<small class="tabular">{{ po.created_at|date:'d/m/Y' }}</small></span></div>{% empty %}<div class="empty-row">{% include 'shop/_bear.html' with size=48 %}<span>Chưa có phiếu nhập từ nguồn cung này.</span></div>{% endfor %}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+/* Trang quét mã công khai (không thuộc /management/). Mọi màu lấy token trong app.css. */
+.scan-hero{background:var(--bg);padding:72px 0 32px}
+.scan-hero-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.scan-kicker{display:block;color:var(--orange-ink);letter-spacing:.12em;font-weight:600;font-size:12px;text-transform:uppercase}
+.scan-kicker [lang="ja"]{font-family:var(--font-jp);letter-spacing:.04em}
+.scan-hero h1{max-width:18ch;margin:14px 0;font-size:clamp(36px,5vw,64px)}
+.scan-hero p{max-width:56ch;color:var(--ink-soft);font-size:17px;margin:0}
+
+.scan-content{display:grid;grid-template-columns:1.12fr 1fr;gap:24px;padding-top:32px;padding-bottom:32px}
+.scan-panel{background:var(--surface);border-radius:var(--radius-l);padding:28px;min-width:0;box-shadow:var(--shadow)}
+.scan-panel-heading{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.scan-panel-heading h2{font-size:26px;margin:0 0 4px}
+.scan-panel-heading p{margin:0;color:var(--ink-soft);font-size:14px}
+.scan-count{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--on-navy);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+
+.scan-camera{height:285px;background:var(--navy-deep);position:relative;border-radius:var(--radius-m);overflow:hidden;display:grid;place-items:center}
+.scan-camera video{width:100%;height:100%;object-fit:cover;background:var(--navy-deep)}
+.scan-frame{pointer-events:none;position:absolute;width:74%;height:42%;left:13%;top:29%;z-index:1;border:3px solid var(--orange);border-radius:var(--radius-m)}
+.scan-frame::before,.scan-frame::after{content:'';position:absolute;top:-4px;width:33px;height:4px;background:var(--on-navy);border-radius:2px}
+.scan-frame::before{left:-3px}
+.scan-frame::after{right:-3px}
+.scan-camera-placeholder{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:var(--navy-deep);color:var(--bg)}
+.scan-camera-placeholder .ph{font-size:64px}
+.scan-camera-placeholder span{font-size:14px}
+.scan-camera.is-live .scan-camera-placeholder{display:none}
+.scan-camera:not(.is-live) .scan-frame{display:none}
+
+.scan-status{min-height:24px;color:var(--ink-soft);margin:14px 0 18px;font-size:14px}
+.scan-status.error,.scan-error{color:var(--orange-ink);font-weight:600}
+.scan-actions{display:flex;flex-wrap:wrap;gap:10px}
+.scan-actions .btn{flex:1;min-width:170px}
+.scan-note,.scan-disclaimer{color:var(--ink-soft);font-size:13px;line-height:1.7;margin:18px 0 0}
+
+.scan-manual form{margin-top:28px}
+.scan-manual label{display:block;margin-bottom:0}
+.scan-manual input{font-size:18px;letter-spacing:.04em;font-variant-numeric:tabular-nums;margin-bottom:14px}
+.scan-manual form .btn{width:100%}
+.scan-demo{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;font-size:14px;color:var(--ink-soft)}
+.scan-demo>span{font-size:12px;font-weight:600;color:var(--ink)}
+.scan-demo a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.scan-demo code{background:var(--surface-2);color:var(--ink);padding:2px 6px;border-radius:4px}
+
+.scan-after{padding-top:40px;padding-bottom:24px}
+.scan-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.scan-steps li{display:flex;align-items:center;gap:12px;background:var(--surface-2);padding:18px;border-radius:var(--radius-m);font-size:15px;font-weight:500}
+.scan-step-num{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+.scan-after p{color:var(--ink-soft);font-size:14px}
+
+.scan-result-page{padding-top:28px;padding-bottom:24px}
+.scan-path{margin:0 0 24px;font-size:13px;color:var(--ink-soft)}
+.scan-path a:hover{color:var(--navy)}
+.scan-result-card{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);background:var(--surface);border-radius:var(--radius-l);overflow:hidden;box-shadow:var(--shadow)}
+.scan-result-cover{background:var(--surface-2);min-height:490px;display:grid;place-items:center;padding:40px}
+.scan-cover-tilt{position:relative;width:260px;height:364px;border-radius:6px}
+.scan-cover-tilt img{width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:var(--shadow);display:block}
+.scan-cover-tilt .book-cover strong{font-size:26px}
+.scan-result-info{padding:clamp(24px,4vw,52px)}
+.scan-result-info h1{margin:12px 0}
+.scan-japanese{font-family:var(--font-jp);color:var(--navy);font-size:20px;margin:0 0 12px}
+.scan-author{color:var(--ink-soft);font-size:15px}
+.scan-price-label{font-size:13px;color:var(--ink-soft);margin-top:24px}
+.scan-price{font-family:var(--font-display);font-weight:700;font-size:44px;line-height:1.1;color:var(--orange-ink);margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.scan-detail-facts{border-top:1px solid var(--line);margin:20px 0;padding:14px 0;display:grid;gap:8px}
+.scan-detail-facts>div{display:flex;justify-content:space-between;gap:16px}
+.scan-detail-facts span{color:var(--ink-soft);font-size:14px}
+.scan-detail-facts strong{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.scan-result-actions{display:flex;gap:10px;flex-wrap:wrap}
+.scan-result-actions form{margin:0}
+
+.scan-not-found{max-width:770px;margin:32px auto}
+.scan-not-found h1{font-size:clamp(28px,3.4vw,40px);margin:0}
+.scan-not-found p{color:var(--ink-soft)}
+.scan-not-found-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+@media (max-width:850px){
+  .scan-content,.scan-result-card{grid-template-columns:1fr}
+  .scan-result-cover{min-height:340px}
+  .scan-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .scan-hero{padding:40px 0 16px}
+  .scan-hero-inner .bear{display:none}
+  .scan-panel{padding:20px}
+  .scan-camera{height:235px}
+  .scan-steps{grid-template-columns:1fr}
+  .scan-result-info{padding:24px 18px}
+  .scan-result-actions .btn,.scan-result-actions form{width:100%}
+  .scan-result-cover{padding:24px}
+  .scan-cover-tilt{width:200px;height:280px}
+}

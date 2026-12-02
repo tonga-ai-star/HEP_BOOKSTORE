@@ -1,0 +1,10 @@
+{% extends 'management/base.html' %}{% block manage_title %}Tạo phiếu nhập{% endblock %}{% block manage_content %}
+<div class="manager-heading"><div><h1>Nhập hàng từ nhà cung cấp</h1><p>Tạo phiếu nháp trước, xác nhận nhập kho sau.</p></div><a href="{% url 'manage_purchases' %}" class="btn btn-ghost"><i class="ph ph-arrow-left" aria-hidden="true"></i>Danh sách phiếu</a></div>
+<form method="post" class="paper-panel form-stack form-wide">{% csrf_token %}
+<label>Nhà cung cấp<select name="supplier" required><option value="">Chọn nguồn cung</option>{% for s in suppliers %}<option value="{{ s.pk }}">{{ s.name }}</option>{% endfor %}</select></label>
+<h2>Dòng nhập hàng</h2>
+{% include 'management/_lines.html' with purchase=True %}
+<label>Ghi chú<textarea name="note" rows="2"></textarea></label>
+<button class="btn btn-primary">Tạo phiếu nháp</button>
+</form>
+{% endblock %}{% block scripts %}{{ block.super }}<script src="/static/js/lines.js"></script>{% endblock %}
